@@ -1,6 +1,11 @@
 # Change Log
 All notable changes to the **JSONPath Extraction** extension will be documented in this file.
 
+## [1.2.4] - 2026-12-30
+### Security
+- Fix arbitrary code execution through crafted filter and script expressions, e.g. in a saved query from workspace settings. Expressions can now only access the current element (`@`), use operators and call common string and array methods. Script expressions have to calculate a number.
+- Upgrade all dependencies with known vulnerabilities
+
 ## [1.2.2]
 ### Added
 - Use webpack to bundle the extension
