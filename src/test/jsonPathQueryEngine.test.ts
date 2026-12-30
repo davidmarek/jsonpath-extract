@@ -74,7 +74,10 @@ describe('JsonPathQueryEngine', function () {
                 '$.a[?(process)]',
                 '$.a[(@.x)]',
                 '$.a[(@.x+"")]',
-                '$.a[("?(1)")]'
+                '$.a[("?(1)")]',
+                '$.constructor',
+                '$..["__proto__"]',
+                '$["a","prototype"]'
             ];
             unsafe.forEach(query => {
                 it(`should reject ${query}`, function () {
