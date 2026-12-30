@@ -113,7 +113,7 @@
         "webpack-cli": "^3.3.12"
     },
     "dependencies": {
-        "@davidmarek/jsonpath": "^1.0.6",
+        "@davidmarek/jsonpath": "^1.0.7",
         "@types/lodash": "^4.14.121",
         "lodash": "^4.17.21"
     }
