@@ -108,7 +108,7 @@
         "typescript": "^5.9.3"
     },
     "dependencies": {
-        "@davidmarek/jsonpath": "^1.0.7",
+        "@davidmarek/jsonpath": "^2.0.0",
         "@types/lodash": "^4.17.28",
         "lodash": "^4.18.1"
     },

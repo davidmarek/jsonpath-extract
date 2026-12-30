@@ -16,6 +16,9 @@ const allowedMethods = new Set([
 
 const numericOperators = new Set(['-', '*', '/', '%', '|', '&', '^']);
 
+// jsonpath refuses to query these keys, it throws an error to prevent prototype pollution.
+const forbiddenKeys = new Set(['__proto__', 'constructor', 'prototype']);
+
 /** Checks all filter and script expressions in a path parsed by jsonpath. */
 export function isSafePath(components: any[]): boolean {
     return components.every(component => {
@@ -26,6 +29,9 @@ export function isSafePath(components: any[]): boolean {
 
         // The slices have to match how jsonpath extracts the source before evaluating it.
         switch (type) {
+            case 'identifier':
+            case 'string_literal':
+                return !forbiddenKeys.has(value);
             case 'filter_expression':
                 return isSafeExpression(parseExpression(value.slice(2, -1)));
             case 'script_expression':
