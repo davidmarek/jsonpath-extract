@@ -108,7 +108,7 @@
         "tslint": "^5.12.1",
         "typemoq": "^2.1.0",
         "typescript": "^3.3.3",
-        "vscode": "^1.1.34",
+        "vscode": "^1.1.37",
         "webpack": "^4.40.2",
         "webpack-cli": "^3.3.12"
     },
