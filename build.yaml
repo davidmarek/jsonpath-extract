@@ -5,9 +5,9 @@ jobs:
       demands: npm
     steps:
       - task: NodeTool@0
-        displayName: 'Use Node 8.x'
+        displayName: 'Use Node 24.x'
         inputs:
-          versionSpec: 8.x
+          versionSpec: 24.x
       - task: Npm@1
         displayName: 'Install dependencies'
         inputs:
@@ -18,7 +18,7 @@ jobs:
           command: custom
           verbose: false
           customCommand: 'run compile'
-      - script: 'node node_modules/vscode/bin/test'
+      - script: 'npm test'
         displayName: 'Run tests'
   - job: macOS
     pool:
@@ -26,9 +26,9 @@ jobs:
       demands: npm
     steps:
       - task: NodeTool@0
-        displayName: 'Use Node 8.x'
+        displayName: 'Use Node 24.x'
         inputs:
-          versionSpec: 8.x
+          versionSpec: 24.x
       - task: Npm@1
         displayName: 'Install dependencies'
         inputs:
@@ -39,7 +39,7 @@ jobs:
           command: custom
           verbose: false
           customCommand: 'run compile'
-      - script: 'node node_modules/vscode/bin/test'
+      - script: 'npm test'
         displayName: 'Run tests'
   - job: Linux
     pool:
@@ -47,9 +47,9 @@ jobs:
       demands: npm
     steps:
       - task: NodeTool@0
-        displayName: 'Use Node 8.x'
+        displayName: 'Use Node 24.x'
         inputs:
-          versionSpec: 8.x
+          versionSpec: 24.x
       - task: Npm@1
         displayName: 'Install dependencies'
         inputs:
@@ -65,7 +65,7 @@ jobs:
           /usr/bin/Xvfb :10 -ac >> /tmp/Xvfb.out 2>&1 &
           disown -ar
         displayName: 'Start xvfb'
-      - script: 'node node_modules/vscode/bin/test'
+      - script: 'npm test'
         displayName: 'Run tests'
         env:
           DISPLAY: :10
