@@ -109,7 +109,7 @@
         "typemoq": "^2.1.0",
         "typescript": "^3.3.3",
         "vscode": "^1.1.34",
-        "webpack": "^4.40.2",
+        "webpack": "^5.114.5",
         "webpack-cli": "^3.3.12"
     },
     "dependencies": {
